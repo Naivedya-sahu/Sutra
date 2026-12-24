@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const {changeLine,revision}=require('./src-sutra/planning.cjs');
+const raw='- [ ] Read Ω',s=`# A\r\n${raw}\r\nEnd`,file={path:'Tasks.md'},base=revision(file.path,s);
+const t={line:1,raw:raw+'\r',file,sourceRevision:base};
+let current=file;
+const vault={getAbstractFileByPath:()=>current};
+const apply=(text,fn=()=>'- [x] Read Ω')=>changeLine(vault,t,text,fn);
+assert.equal(apply(s),s.replace('[ ]','[x]'));
+assert.equal(apply(s,()=>null),'# A\r\nEnd');
+assert.equal(apply(s,()=>raw+'\n'+raw),'# A\r\n'+raw+'\r\n'+raw+'\r\nEnd');
+assert.equal(apply(s.replace('End','Other text')),s.replace('End','Other text').replace('[ ]','[x]'));
+for(const text of [s.replace('# A','# B'),s.replace('Read','Changed'),s.replace('# A','---'),s.replace('# A','```'),s+'\n'+raw,'\n'+s,s.replace('# A','<!--')])assert.throws(()=>apply(text));
+current={path:file.path};assert.throws(()=>apply(s));current=file;file.path='renamed.md';assert.throws(()=>apply(s));
+console.log('TASK_CAS_OK');

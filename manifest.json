@@ -1,0 +1,9 @@
+{
+  "id": "sutra",
+  "name": "Sutra",
+  "version": "1.0.2",
+  "minAppVersion": "1.9.0",
+  "description": "Desktop workspace for planning, study, research and engineering evidence.",
+  "author": "Navy",
+  "isDesktopOnly": true
+}

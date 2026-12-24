@@ -1,0 +1,21 @@
+filters:
+  and:
+    - file.inFolder("10 Compass/Goals")
+formulas:
+  days_left: ((number(date(deadline)) - number(today())) / 86400000).round()
+properties:
+  formula.days_left:
+    displayName: Days left
+views:
+  - type: table
+    name: Goals
+    order:
+      - file.name
+      - pillar
+      - deadline
+      - formula.days_left
+      - status
+      - objective
+    sort:
+      - property: deadline
+        direction: ASC

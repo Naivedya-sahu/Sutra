@@ -1,0 +1,15 @@
+const a=require('node:assert/strict'),{period,coverage,readTerm,termText}=require('./src-sutra/planning.cjs');
+a.deepEqual(period('Week','2025-01-01'),['2024-12-30','2025-01-05',7]);
+a.deepEqual(period('Month','2024-02-29'),['2024-02-01','2024-02-29',29]);
+a.deepEqual(period('Quarter','2025-12-04'),['2025-10-01','2025-12-31',92]);
+a.deepEqual(period('Year','2024-05-07'),['2024-01-01','2024-12-31',366]);
+a.throws(()=>period('Year','2025-02-29'));a.throws(()=>period('Other','2025-02-28'));
+const file={path:'daily.md'},d={days:{'2025-01-01':{file,reviews:['one','two']},'2025-01-02':{file:{path:'secret.md'}},'2025-01-03':{file:{path:'other.md'}}}};
+const report=coverage(d,'Week','2025-01-01','2025-01-03',f=>f.path!=='secret.md');
+a.deepEqual(report,{start:'2024-12-30',end:'2025-01-05',elapsed:5,recorded:2,reviewed:1});
+a.throws(()=>coverage(d,'Year','2027-01-01','2025-01-03',()=>true));
+const data={name:'Autumn I',scale:10,target:0,rows:[{id:'Math/Systems.md',credits:3.5,grade:null},{id:'Circuits.md',credits:1,grade:0}]};
+const md=termText(data);a.deepEqual(readTerm(md.replaceAll('\n','\r\n')),data);
+for(const bad of [md+md,md.replace('3.5 credits','0 credits'),md.replace('Circuits','Math/Systems'),md.replace('Circuits','../file'),md.replace('Autumn I','%%')])a.throws(()=>readTerm(bad));
+a.throws(()=>termText({...data,name:'<!--hidden'}));a.throws(()=>termText({...data,rows:[{...data.rows[0],id:'A#B.md'}]}));
+console.log('CYCLE_OK');

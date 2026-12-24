@@ -1,0 +1,32 @@
+filters:
+  or:
+    - file.inFolder("50 Journal/Daily")
+    - file.inFolder("50 Journal/Weekly")
+views:
+  - type: table
+    name: Days
+    filters:
+      and:
+        - file.inFolder("50 Journal/Daily")
+    order:
+      - file.name
+      - habits
+      - review
+      - worked
+      - didnt
+    sort:
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: Weeks
+    filters:
+      and:
+        - file.inFolder("50 Journal/Weekly")
+    order:
+      - file.name
+      - week
+      - won
+      - review
+    sort:
+      - property: file.name
+        direction: DESC

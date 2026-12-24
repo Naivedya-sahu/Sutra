@@ -1,0 +1,2 @@
+# build-guard.cjs checks files byte by byte, so git must not change line ends
+* -text

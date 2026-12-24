@@ -1,0 +1,34 @@
+filters:
+  and:
+    - file.inFolder("30 Work/Deadlines")
+formulas:
+  days_left: ((number(date(due)) - number(today())) / 86400000).round()
+properties:
+  formula.days_left:
+    displayName: Days left
+views:
+  - type: table
+    name: Open by area
+    filters:
+      and:
+        - done != true
+    groupBy:
+      property: area
+      direction: ASC
+    order:
+      - file.name
+      - due
+      - formula.days_left
+    sort:
+      - property: due
+        direction: ASC
+  - type: table
+    name: Done
+    filters:
+      and:
+        - done == true
+    order:
+      - file.name
+      - due
+      - done_on
+      - area

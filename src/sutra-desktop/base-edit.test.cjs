@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),{schedule}=require('./src-sutra/planning.cjs');
+const raw='- [ ] Read [custom:: Ω] 📅 2026-12-17 ^id', t={raw,line:3}, date='2026-12-19';
+const prefix='---\r\nx: 1 # keep\r\n---\r\n',s=prefix+raw+'\r\nnext';
+const after=schedule(s,t,date);
+assert.equal(after,s.replace('📅','⏳ '+date+' 📅'));
+assert.equal(schedule(after,{line:3,raw:after.split('\n')[3]},'2026-12-22'),after.replace(date,'2026-12-22'));
+for(const text of [s+'\n'+raw,s.replace('[ ]','[x]'),s.replace('---\r\n-','  \r\n-'),'````\n```\n\n'+raw,s.replace('Read','Read it')])assert.throws(()=>schedule(text,t,date));
+assert.throws(()=>schedule(s,t,'2026-02-30'));
+assert.throws(()=>schedule(s,{...t,rec:'every day'},date));
+const {revision,saveSchedule}=require('./src-sutra/planning.cjs');
+(async()=>{
+ const file={path:'a.md'},task={...t,file,sourceRevision:revision(file.path,s)};
+ let bytes=s,actual=file;
+ const vault={getAbstractFileByPath:()=>actual,process:async(f,fn)=>{bytes=fn(bytes)}};
+ actual={path:'a.md'};await assert.rejects(saveSchedule(vault,task,date),/replaced/);assert.equal(bytes,s);
+ actual=file;file.path='moved.md';await assert.rejects(saveSchedule(vault,task,date),/moved/);file.path='a.md';
+ bytes=s.replace('x: 1','x: 2');await assert.rejects(saveSchedule(vault,task,date),/changed/);assert.equal(bytes,s.replace('x: 1','x: 2'));
+ bytes=s;await saveSchedule(vault,task,date);assert.equal(bytes,after);
+ await assert.rejects(saveSchedule(vault,task,date),/changed/);assert.equal(bytes,after);
+ console.log('EDIT_OK');
+})();

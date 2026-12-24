@@ -1,0 +1,209 @@
+{
+ "runtime": {
+  "files": {
+   "ort.mjs": [
+    24738,
+    "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3"
+   ],
+   "ort.wasm": [
+    14848852,
+    "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+   ]
+  }
+ },
+ "models": {
+  "supertonic": {
+   "job": "say",
+   "name": "Supertonic",
+   "about": "Reads English and Hindi in ten voices. Ships with Sutra.",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "licence": "OpenRAIL-M, with use limits",
+   "home": "https://huggingface.co/Supertone/supertonic-3",
+   "voices": {
+    "F1": "Woman 1",
+    "F2": "Woman 2",
+    "F3": "Woman 3",
+    "F4": "Woman 4",
+    "F5": "Woman 5",
+    "M1": "Man 1",
+    "M2": "Man 2",
+    "M3": "Man 3",
+    "M4": "Man 4",
+    "M5": "Man 5"
+   },
+   "files": {
+    "duration_predictor.onnx": [
+     1195738,
+     "b9c3fef889831a71d2cc9091eb3adc2656609b8c8adeb78dd490ede2b650a3c9"
+    ],
+    "text_encoder.onnx": [
+     9696479,
+     "b1941b1f156e5db68191c13106afc2105220222a2aa1cbd721675f5cbacc0b27"
+    ],
+    "vector_estimator.onnx": [
+     65738806,
+     "d63ee06fd13cd6ca11bb0ec115403af9ea38ffde0de37732da141a2573652ae8"
+    ],
+    "vocoder.onnx": [
+     25857821,
+     "d2e1cfa287be75ec4c6b09d5040a0965a24c507a153b90b58f59107be7144735"
+    ],
+    "tts.json": [
+     8253,
+     "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09"
+    ],
+    "unicode_indexer.json": [
+     277676,
+     "9bf7346e43883a81f8645c81224f786d43c5b57f3641f6e7671a7d6c493cb24f"
+    ],
+    "F1.json": [
+     292046,
+     "bbdec6ee00231c2c742ad05483df5334cab3b52fda3ba38e6a07059c4563dbc2"
+    ],
+    "F2.json": [
+     292423,
+     "7c722c6a72707b1a77f035d67f0d1351ba187738e06f7683e8c72b1df3477fc6"
+    ],
+    "F3.json": [
+     290794,
+     "12f6ef2573baa2defa1128069cb59f203e3ab67c92af77b42df8a0e3a2f7c6ab"
+    ],
+    "F4.json": [
+     291808,
+     "c2fa764c1225a76dfc3e2c73e8aa4f70d9ee48793860eb34c295fff01c2e032b"
+    ],
+    "F5.json": [
+     291479,
+     "45966e73316415626cf41a7d1c6f3b4c70dbc1ba2bee5c1978ef0ce33244fc8d"
+    ],
+    "M1.json": [
+     291748,
+     "e35604687f5d23694b8e91593a93eec0e4eca6c0b02bb8ed69139ab2ea6b0a5b"
+    ],
+    "M2.json": [
+     292055,
+     "b76cbf62bac707c710cf0ae5aba5e31eea1a6339a9734bfae33ab98499534a50"
+    ],
+    "M3.json": [
+     290198,
+     "ea1ac35ccb91b0d7ecad533a2fbd0eec10c91513d8951e3b25fbba99954e159b"
+    ],
+    "M4.json": [
+     291522,
+     "ca8eefad4fcd989c9379032ff3e50738adc547eeb5e221b82593a6d7b3bac303"
+    ],
+    "M5.json": [
+     291469,
+     "dd22b92740314321f8ae11c5e87f8dd60d060f15dd3a632b5adf77f471f77af2"
+    ]
+   }
+  },
+  "pocket": {
+   "job": "say",
+   "name": "Pocket",
+   "about": "Reads English in eight more voices, starts at once, and can copy a voice. Optional.",
+   "langs": [
+    "en"
+   ],
+   "licence": "CC BY 4.0, no copying a voice without consent",
+   "home": "https://huggingface.co/kyutai/pocket-tts",
+   "from": "https://huggingface.co/vlapky/pocket-tts-onnx/resolve/c469236dbc5f68287fa2fbf175b66de3b80123af/onnx/english_2026-04/",
+   "voices": {
+    "alba": "Alba",
+    "azelma": "Azelma",
+    "cosette": "Cosette",
+    "eponine": "Eponine",
+    "fantine": "Fantine",
+    "javert": "Javert",
+    "jean": "Jean",
+    "marius": "Marius"
+   },
+   "files": {
+    "text_conditioner_int8.onnx": [
+     16388384,
+     "24c0642bff11a4e1435c004d0c2aa6c68e093fadfa35f0f0dba849ac67f25ac3"
+    ],
+    "flow_lm_main_int8.onnx": [
+     76341079,
+     "f9bd8106b79a0192c1c43399ab938fb24900a95c1c599870d75a884e99000116"
+    ],
+    "flow_lm_flow_int8.onnx": [
+     9962530,
+     "3dd781ee5abee9e195320bf0106bebd6372a852b3b36352524ee78b40554635d"
+    ],
+    "mimi_decoder_int8.onnx": [
+     22684077,
+     "3630450a3297a101792a6ac66619ebc70ab916b265e6220c2afaef8b1673f925"
+    ],
+    "mimi_encoder_int8.onnx": [
+     20779616,
+     "abb46f1ad0b83c3840fe38c3652ab0eda7d1d97a63f1953bbbff5d04d8f4c855"
+    ],
+    "bundle.json": [
+     24381,
+     "bab643150f437f37df080a710520ff39ed9ebd9a339f8ebdc739f7eddfc28b3f"
+    ],
+    "tokenizer.model": [
+     59339,
+     "d461765ae179566678c93091c5fa6f2984c31bbe990bf1aa62d92c64d91bc3f6"
+    ],
+    "bos_before_voice.npy": [
+     4224,
+     "f46edf4f7007b7ba4ea58831f49d003e59e167b4641c44bb3addfe9231a780b1"
+    ],
+    "voices.bin": [
+     52401928,
+     "044364b05514d99f72c63830b0675951137c36f836e1e71bb2546e59b8c6d625"
+    ]
+   }
+  },
+  "moonshine": {
+   "job": "hear",
+   "name": "Moonshine",
+   "speaks": "English",
+   "about": "Writes down English. Ships with Sutra.",
+   "licence": "MIT",
+   "home": "https://huggingface.co/UsefulSensors/moonshine",
+   "files": {
+    "encoder_model_quantized.onnx": [
+     20513063,
+     "1dd9ab0a7f987113d30affcba5a068d11c8f90fa0223caa3e491ade431ad9751"
+    ],
+    "decoder_model_merged_quantized.onnx": [
+     42498870,
+     "cc9f3cd6698a369c6008b41aa60aa3fb3322e7f03c9bdf19d8e6b7200afca4f3"
+    ],
+    "config.json": [
+     922,
+     "fab7241d1e9fc6c2370c4c6dfb5da79bb54d67ed9ab6b507ac51d29d2abe01d1"
+    ],
+    "tokenizer.json": [
+     3761754,
+     "7b913404bdd039af4756783218af4440bc07fb7d6d8258d677e34f95b3ec416f"
+    ]
+   }
+  },
+  "indicconformer": {
+   "job": "hear",
+   "name": "IndicConformer",
+   "speaks": "Hindi",
+   "about": "Writes down Hindi, without punctuation. Optional.",
+   "licence": "MIT",
+   "home": "https://huggingface.co/ai4bharat/indicconformer_stt_hi_hybrid_ctc_rnnt_large",
+   "from": "https://huggingface.co/Rohit252003/indicconformer-hi-ctc-onnx/resolve/5f436843b9baa71554b42ec8e982346242806609/",
+   "files": {
+    "indicconformer-hi-ctc.w8.onnx": [
+     213772392,
+     "c9dbb44a3cd3919615ac4570ab1bb1dbc7a99af9b02436be8075fef61969cf26"
+    ],
+    "indicconformer-hi.vocab": [
+     1796,
+     "14e7e8ddfed22799769ed4f6528e5b4aa382ca8500c0e4c3a5d46f8f5c2d7255"
+    ]
+   }
+  }
+ }
+}

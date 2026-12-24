@@ -1,0 +1,232 @@
+{
+ "BibTeX": [
+  "Classic bibliography entry",
+  "Needs a LaTeX distribution and a refs.bib file beside the .tex source. Run pdflatex, bibtex, then pdflatex twice. Separate authors with 'and', and brace capitals that must survive style changes.",
+  "@book{horowitz2015,\n  author = {Horowitz, Paul and Hill, Winfield},\n  title = {The Art of Electronics},\n  edition = {Third},\n  publisher = {Cambridge University Press},\n  year = {2015}\n}"
+ ],
+ "BibLaTeX": [
+  "Modern bibliography with Biber",
+  "Needs the biblatex package and the biber program in matching versions. Run pdflatex, biber, then pdflatex twice. Do not mix with \\bibliographystyle or the cite package.",
+  "\\documentclass{article}\n\\usepackage[backend=biber,style=numeric]{biblatex}\n\\addbibresource{refs.bib}\n\\begin{document}\nSee \\cite{horowitz2015}.\n\\printbibliography\n\\end{document}"
+ ],
+ "Beamer": [
+  "Slide with staged bullets",
+  "Needs the beamer class. Keep one message per frame, and add the [fragile] option to any frame containing verbatim or listings content.",
+  "\\documentclass[aspectratio=169]{beamer}\n\\begin{document}\n\\begin{frame}{Supply Ripple}\n\\begin{itemize}\n\\item<1-> Measured at full load\n\\item<2-> Probe with a short ground spring\n\\end{itemize}\n\\end{frame}\n\\end{document}"
+ ],
+ "Markdown": [
+  "Measurement table",
+  "Tables need a renderer with GitHub-style extensions; they are not in core CommonMark. Leave a blank line before the table and put units in the header.",
+  "| Rail | Nominal (V) | Measured (V) |\n|:-----|------------:|-------------:|\n| 3V3  | 3.300 | 3.287 |\n| 5V0  | 5.000 | 5.021 |"
+ ],
+ "PGFPlots": [
+  "RC low-pass magnitude plot",
+  "Needs the pgfplots package; set compat to fix layout behaviour across versions. The curve is a first-order low-pass with a 1591.5 Hz cutoff (1 kohm, 100 nF).",
+  "\\documentclass{standalone}\n\\usepackage{pgfplots}\n\\pgfplotsset{compat=1.18}\n\\begin{document}\n\\begin{tikzpicture}\n\\begin{semilogxaxis}[xlabel={Frequency (Hz)},ylabel={Gain (dB)},grid=both,domain=10:100000,samples=100]\n\\addplot[blue,thick]{-10*log10(1+(x/1591.5)^2)};\n\\end{semilogxaxis}\n\\end{tikzpicture}\n\\end{document}"
+ ],
+ "Mermaid": [
+  "Signal-chain flowchart",
+  "Needs a Mermaid-capable renderer; offline use requires a locally stored copy. Quote labels containing punctuation, and avoid the lowercase word end as a node id.",
+  "flowchart LR\n  S[\"Sensor\"] --> F[\"RC filter (1.6 kHz)\"]\n  F --> A[\"12-bit ADC\"]\n  A --> M[\"MCU\"]\n  M -->|UART| P[\"PC logger\"]"
+ ],
+ "FFmpeg": [
+  "Shrink a bench video",
+  "Needs an ffmpeg build with libx264. The -n flag refuses to overwrite an existing output. Lower CRF means higher quality and larger files; scale height -2 keeps an even dimension.",
+  "ffmpeg -n -i input.mp4 -vf \"scale=1280:-2\" -c:v libx264 -crf 23 -pix_fmt yuv420p -c:a aac output.mp4"
+ ],
+ "Blender": [
+  "Millimetre-scale part by script",
+  "Run in the Scripting workspace of a new scene. With scale_length at 0.001, one Blender unit represents one millimetre. Check the scale setting when exporting to other tools.",
+  "import bpy\nu = bpy.context.scene.unit_settings\nu.system = 'METRIC'\nu.scale_length = 0.001\nu.length_unit = 'MILLIMETERS'\nbpy.ops.mesh.primitive_cylinder_add(radius=3, depth=8, location=(0, 0, 4))\nbpy.context.object.name = 'Standoff_6x8'"
+ ],
+ "NumPy": [
+  "Windowed amplitude spectrum",
+  "Needs uniformly sampled real data. Divide by the window sum to correct amplitude, and double all bins except DC and Nyquist. Frequency resolution is fs/N before window broadening.",
+  "import numpy as np\nfs = 1000.0\nt = np.arange(1000) / fs\nx = np.sin(2 * np.pi * 50 * t)\nw = np.hanning(x.size)\nA = np.abs(np.fft.rfft(x * w)) / w.sum()\nA[1:-1] *= 2  # even N: last bin is Nyquist\nf = np.fft.rfftfreq(x.size, 1 / fs)\nprint(f[A.argmax()], A.max())"
+ ],
+ "SciPy": [
+  "Zero-phase low-pass filter",
+  "Needs NumPy and SciPy. Use second-order sections for numerical stability. sosfiltfilt is offline only: it is non-causal and doubles the attenuation in dB, so the cutoff falls to -6 dB. Use sosfilt for causal filtering.",
+  "import numpy as np\nfrom scipy import signal\nfs = 1000\nt = np.arange(1000) / fs\nx = np.sin(2*np.pi*20*t) + 0.3*np.sin(2*np.pi*300*t)\nsos = signal.butter(4, 100, btype='low', fs=fs, output='sos')\ny = signal.sosfiltfilt(sos, x)"
+ ],
+ "SymPy": [
+  "Derive an RC cutoff",
+  "Needs SymPy. Declare symbols positive so solutions simplify and negative roots are dropped. The result is in rad/s; divide by 2*pi for Hz.",
+  "from sympy import symbols, I, conjugate, simplify, solve, Eq, Rational\nR, C, w = symbols('R C omega', positive=True)\nH = 1 / (1 + I*w*R*C)\nmag2 = simplify(H * conjugate(H))\nprint(solve(Eq(mag2, Rational(1, 2)), w))  # [1/(C*R)]"
+ ],
+ "Matplotlib": [
+  "Publication-ready Bode magnitude",
+  "Needs NumPy and Matplotlib 3.5 or newer for the layout argument. Label units, and prefer PDF or SVG for documents. savefig overwrites a file of the same name.",
+  "import numpy as np\nimport matplotlib.pyplot as plt\nf = np.logspace(1, 5, 400)\nH = 1 / (1 + 2j*np.pi*f*1e3*100e-9)\nfig, ax = plt.subplots(layout='constrained')\nax.semilogx(f, 20*np.log10(np.abs(H)))\nax.set(xlabel='Frequency (Hz)', ylabel='Gain (dB)')\nax.grid(True, which='both', alpha=0.3)\nfig.savefig('rc_bode.pdf')"
+ ],
+ "Octave": [
+  "RC response without packages",
+  "Runs in base Octave; no control package needed. Use elementwise operators such as ./ and .* on vectors. The 1 kohm and 100 nF values give a cutoff near 1592 Hz.",
+  "R = 1e3; C = 100e-9;\nf = logspace(1, 6, 500);\nH = 1 ./ (1 + 1j*2*pi*f*R*C);\nsemilogx(f, 20*log10(abs(H)));\ngrid on; xlabel('Frequency (Hz)'); ylabel('Gain (dB)');\nprintf('fc = %.1f Hz\\n', 1/(2*pi*R*C));"
+ ],
+ "Rust": [
+  "CRC-8 for sensor frames",
+  "Needs a Rust toolchain; the function itself also works in no_std code. Parameters are polynomial 0x07, initial value 0, no reflection, no final XOR. Confirm these against the device datasheet.",
+  "fn crc8(data: &[u8]) -> u8 {\n    data.iter().fold(0u8, |mut c, &b| {\n        c ^= b;\n        for _ in 0..8 {\n            c = if c & 0x80 != 0 { (c << 1) ^ 0x07 } else { c << 1 };\n        }\n        c\n    })\n}\n\nfn main() {\n    assert_eq!(crc8(b\"123456789\"), 0xF4);\n}"
+ ],
+ "TypeScript": [
+  "Typed ADC conversion result",
+  "Needs the TypeScript compiler with strict mode enabled. A discriminated union forces callers to check ok before reading volts. Types vanish at runtime, so still validate external data.",
+  "type Reading = { ok: true; volts: number } | { ok: false; error: string };\n\nfunction toVolts(code: number, vref = 3.3, bits = 12): Reading {\n  const span = 2 ** bits;\n  return Number.isInteger(code) && code >= 0 && code < span\n    ? { ok: true, volts: (code * vref) / span }\n    : { ok: false, error: `code ${code} out of range` };\n}"
+ ],
+ "SQL": [
+  "Per-channel measurement summary",
+  "Assumes a samples table with channel, volts and ts columns, where ts is ISO 8601 text or a timestamp. WHERE filters rows before grouping; HAVING filters groups. Index (channel, ts) for large per-channel queries.",
+  "SELECT channel, COUNT(*) AS n, AVG(volts) AS mean_v,\n       MIN(volts) AS min_v, MAX(volts) AS max_v\nFROM samples\nWHERE ts >= '2026-01-01'\nGROUP BY channel\nHAVING COUNT(*) >= 10\nORDER BY channel;"
+ ],
+ "ESP-IDF": [
+  "Periodic heap health log",
+  "Needs an exported ESP-IDF environment and a project with a main component. Select the chip with idf.py set-target, then idf.py build compiles without flashing. A steadily falling value suggests a leak.",
+  "#include <inttypes.h>\n#include \"freertos/FreeRTOS.h\"\n#include \"freertos/task.h\"\n#include \"esp_log.h\"\n#include \"esp_system.h\"\n\nstatic const char *TAG = \"health\";\n\nvoid app_main(void)\n{\n    while (1) {\n        ESP_LOGI(TAG, \"free heap: %\" PRIu32 \" bytes\", esp_get_free_heap_size());\n        vTaskDelay(pdMS_TO_TICKS(1000));\n    }\n}"
+ ],
+ "STM32 HAL": [
+  "Read an I2C identity register",
+  "Needs a CubeMX-initialised hi2c1 and bus pull-ups. HAL expects the 7-bit address shifted left by one. The example reads WHO_AM_I (0x75) of an MPU-6050 at 0x68; expect 0x68.",
+  "uint8_t id = 0;\nHAL_StatusTypeDef st = HAL_I2C_Mem_Read(&hi2c1, 0x68 << 1, 0x75,\n    I2C_MEMADD_SIZE_8BIT, &id, 1, 100);\nif (st != HAL_OK) {\n    uint32_t err = HAL_I2C_GetError(&hi2c1);\n    (void)err;  /* inspect in debugger: HAL_I2C_ERROR_AF means NACK */\n}"
+ ],
+ "Zephyr": [
+  "Logging main loop",
+  "Needs a west workspace and the Zephyr SDK. Set CONFIG_LOG=y in prj.conf. Compile only with west build -b and your board's name; list names with west boards.",
+  "#include <zephyr/kernel.h>\n#include <zephyr/logging/log.h>\n\nLOG_MODULE_REGISTER(app, LOG_LEVEL_INF);\n\nint main(void)\n{\n    while (1) {\n        LOG_INF(\"uptime %lld ms\", (long long)k_uptime_get());\n        k_msleep(1000);\n    }\n    return 0;\n}"
+ ],
+ "Nordic SDK": [
+  "Build-only check in nRF Connect SDK",
+  "Use nRF Connect SDK, which is Zephyr-based, for new designs; the older nRF5 SDK is in maintenance and its APIs are not compatible. Run from the workspace root in a toolchain shell. This compiles without flashing.",
+  "west build -b nrf52840dk/nrf52840 -p auto -d build_hello zephyr/samples/hello_world"
+ ],
+ "FreeRTOS": [
+  "Pass a sample from ISR to task",
+  "Create queue first. Cortex-M: compare unshifted IRQ numbers against configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY (numerically equal or greater). Check the port yield macro.",
+  "void sample_from_isr(QueueHandle_t q, uint16_t sample)\n{\n    BaseType_t woken = pdFALSE;\n    if (xQueueSendFromISR(q, &sample, &woken) != pdPASS) {\n        /* queue full: count the dropped sample */\n    }\n    portYIELD_FROM_ISR(woken);\n}"
+ ],
+ "PlatformIO": [
+  "Minimal Uno project file",
+  "Needs PlatformIO Core, with the atmelavr platform already cached for offline use. Save as platformio.ini and put sources in src. The command pio run compiles only; uploading is a separate target.",
+  "[env:uno]\nplatform = atmelavr\nboard = uno\nframework = arduino\nmonitor_speed = 115200\nbuild_flags = -Wall -Wextra"
+ ],
+ "SystemVerilog": [
+  "Two-flop synchroniser",
+  "Use for a single-bit asynchronous level only. Buses need a handshake, Gray code or an asynchronous FIFO. Constrain the crossing and apply the vendor's synchroniser attribute to both flops.",
+  "module sync2 (\n  input  logic clk, rst_n, d,\n  output logic q\n);\n  logic meta;\n  always_ff @(posedge clk or negedge rst_n)\n    if (!rst_n) {q, meta} <= '0;\n    else        {q, meta} <= {meta, d};\nendmodule"
+ ],
+ "VHDL": [
+  "8-bit synchronous counter",
+  "Use numeric_std rather than the non-standard std_logic_arith. Do arithmetic on unsigned and convert at the port. The count wraps from 255 to 0.",
+  "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\nentity ctr8 is\n  port (clk, rst : in std_logic;\n        q : out std_logic_vector(7 downto 0));\nend entity;\n\narchitecture rtl of ctr8 is\n  signal c : unsigned(7 downto 0) := (others => '0');\nbegin\n  process (clk) begin\n    if rising_edge(clk) then\n      if rst = '1' then c <= (others => '0');\n      else c <= c + 1;\n      end if;\n    end if;\n  end process;\n  q <= std_logic_vector(c);\nend architecture;"
+ ],
+ "WaveDrom": [
+  "Valid/ready handshake diagram",
+  "Needs a local WaveDrom editor or renderer. Keep every wave string the same length; a dot extends the previous state. Transfer occurs on the clock edge where valid and ready are both high.",
+  "{ signal: [\n  { name: 'clk',   wave: 'p.....' },\n  { name: 'valid', wave: '01..0.' },\n  { name: 'ready', wave: '0..10.' },\n  { name: 'data',  wave: 'x3..x.', data: ['D0'] }\n] }"
+ ],
+ "Onshape FeatureScript": [
+  "Parametric cylinder feature",
+  "Needs an Onshape Feature Studio, which is online only. Keep the version and import lines generated at the top of the new studio, then add this below them. All lengths must carry units.",
+  "annotation { \"Feature Type Name\" : \"Spacer\" }\nexport const spacer = defineFeature(function(context is Context, id is Id, definition is map)\n    precondition\n    {\n        annotation { \"Name\" : \"Height\" }\n        isLength(definition.height, LENGTH_BOUNDS);\n    }\n    {\n        fCylinder(context, id + \"body\", {\n            \"bottomCenter\" : vector(0, 0, 0) * millimeter,\n            \"topCenter\" : vector(0, 0, 1) * definition.height,\n            \"radius\" : 3 * millimeter\n        });\n    });"
+ ],
+ "OpenSCAD": [
+  "PCB standoff with pilot hole",
+  "Dimensions are unitless and conventionally treated as millimetres. Extend cutting bodies past both faces to avoid coplanar surfaces. The 2.5 mm hole is the M3 coarse tap drill size; adjust it for printer tolerance.",
+  "h = 8; od = 6; id = 2.5; eps = 0.1;\n$fn = 64;\ndifference() {\n  cylinder(h = h, d = od);\n  translate([0, 0, -eps]) cylinder(h = h + 2*eps, d = id);\n}"
+ ],
+ "STEP": [
+  "Check schema and units before import",
+  "STEP is a text format holding exact solid geometry but usually no parametric history. Prefer AP242 or AP214 when colours matter. Inspect the units, then measure one known dimension after import. Assumes board.step in the current folder.",
+  "Select-String -Path .\\board.step -Pattern 'FILE_SCHEMA|SI_UNIT|CONVERSION_BASED_UNIT' | Select-Object -First 10 LineNumber, Line"
+ ],
+ "Git": [
+  "Review a change",
+  "Inspect the working tree and staged changes separately.",
+  "git status -sb\ngit diff\ngit diff --cached"
+ ],
+ "Bash": [
+  "Average a CSV column safely",
+  "Needs Bash and awk. Assumes log.csv has one header row, numeric data in column 2 and no quoted commas. Strict mode stops on errors, unset variables and failed pipeline stages.",
+  "#!/usr/bin/env bash\nset -euo pipefail\nfile=\"${1:-log.csv}\"\nawk -F, 'NR > 1 { s += $2; n++ } END { if (n) printf \"n=%d mean=%.4f\\n\", n, s/n }' \"$file\""
+ ],
+ "PowerShell": [
+  "Summarise logged voltages",
+  "Works in Windows PowerShell 5.1 and PowerShell 7. Assumes log.csv has a header column named volts using a dot as the decimal separator. The second command only lists serial ports.",
+  "Import-Csv .\\log.csv | Measure-Object -Property volts -Average -Minimum -Maximum\n[System.IO.Ports.SerialPort]::GetPortNames()"
+ ],
+ "CMake": [
+  "Small C tool with warnings",
+  "Needs CMake 3.20 or newer, a C compiler and main.c. Build out of source with cmake -S . -B build, then cmake --build build. Set options per target rather than globally.",
+  "cmake_minimum_required(VERSION 3.20)\nproject(adc_tool C)\nadd_executable(adc_tool main.c)\ntarget_compile_features(adc_tool PRIVATE c_std_11)\nif(CMAKE_C_COMPILER_ID MATCHES \"GNU|Clang\")\n  target_compile_options(adc_tool PRIVATE -Wall -Wextra)\nendif()"
+ ],
+ "Make": [
+  "Build with header dependencies",
+  "Needs GNU Make, a GCC-compatible compiler and adc.c. Recipe lines must begin with a tab. The -MMD flag records header dependencies so edits to headers trigger rebuilds.",
+  "CFLAGS := -std=c11 -Wall -Wextra -O2\n\nadc: adc.o\n\t$(CC) $(LDFLAGS) -o $@ $^\n\n%.o: %.c\n\t$(CC) $(CFLAGS) -MMD -c -o $@ $<\n\n-include adc.d"
+ ],
+ "Docker": [
+  "Local images",
+  "Check availability before choosing an offline environment. No pull.",
+  "docker image ls"
+ ],
+ "HTML": [
+  "Voltage divider form",
+  "Runs from a local file in any modern browser. Wrap inputs in labels for accessibility, and use step='any' to accept decimals. The DOM entry supplies the calculation.",
+  "<form id='calc'>\n  <label>Vin (V) <input name='vin' type='number' step='any' value='5'></label>\n  <label>R1 (ohm) <input name='r1' type='number' min='0' step='any' value='10000'></label>\n  <label>R2 (ohm) <input name='r2' type='number' min='0' step='any' value='20000'></label>\n  <output name='vout'></output>\n</form>"
+ ],
+ "CSS": [
+  "Responsive instrument panel grid",
+  "Needs only a modern browser. auto-fit with minmax reflows cards without media queries. Tabular numerals stop changing readings from shifting sideways, if the font supports them.",
+  "#calc {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));\n  gap: 1rem;\n}\n#calc output {\n  font-variant-numeric: tabular-nums;\n  font-size: 1.5rem;\n}"
+ ],
+ "DOM": [
+  "Live divider calculation",
+  "Pairs with the HTML entry; load the script with defer or place it after the form. Setting output.value inserts text, not markup, which avoids HTML injection. The result assumes an unloaded divider.",
+  "const f = document.querySelector('#calc');\nconst num = n => f.elements[n].valueAsNumber;\nfunction update() {\n  const v = num('vin') * num('r2') / (num('r1') + num('r2'));\n  f.elements.vout.value = Number.isFinite(v) ? v.toFixed(3) + ' V' : 'invalid';\n}\nf.addEventListener('input', update);\nupdate();"
+ ],
+ "Node.js": [
+  "Peak value from a CSV log",
+  "Needs a supported Node.js release; save as peak.mjs to enable ES modules and top-level await. Assumes log.csv has a header, numeric column 2 and no quoted commas. Use streams for very large files.",
+  "import { readFile } from 'node:fs/promises';\n\nconst text = await readFile('log.csv', 'utf8');\nconst volts = text.trim().split(/\\r?\\n/).slice(1)\n  .map(line => Number(line.split(',')[1]?.trim() || NaN))\n  .filter(Number.isFinite);\nif (!volts.length) throw Error(\"No readings\");\nconsole.log(volts.reduce((a, b) => Math.max(a, b), -Infinity));"
+ ],
+ "Lean": [
+  "Prove a ring-buffer index is in range",
+  "Needs Lean 4; no Mathlib required. The theorem states that the wrapped next index is always below a non-zero capacity. It covers natural numbers, not fixed-width overflow.",
+  "theorem next_in_range (head n : Nat) (h : 0 < n) :\n    (head + 1) % n < n :=\n  Nat.mod_lt _ h"
+ ],
+ "Java": [
+  "Voltage divider utility",
+  "Needs JDK 11 or newer to run directly with java Divider.java. Use double arithmetic to avoid integer division. Expected output is 3.333 V in locales using a decimal point.",
+  "public class Divider {\n    static double vout(double vin, double r1, double r2) {\n        return vin * r2 / (r1 + r2);\n    }\n    public static void main(String[] args) {\n        System.out.printf(\"%.3f V%n\", vout(5.0, 10_000, 20_000));\n    }\n}"
+ ],
+ "COMSOL": [
+  "Trace resistance sanity check",
+  "Needs a licence covering Electric Currents. Validate a simple conductor against R = rho*L/(w*t) before adding heating. A 50 mm x 1 mm x 35 um copper trace at 20 C is about 24.6 mohm.",
+  "1. Create a 3D stationary study with Electric Currents.\n2. Draw a 50 x 1 x 0.035 mm block and set conductivity to 5.8e7 S/m.\n3. Set one end face to Ground and the other to a 1 A Terminal.\n4. Use a swept mesh along the length, then solve.\n5. Confirm the terminal voltage is about 24.6 mV.\n6. Refine the mesh and check that the result is stable."
+ ],
+ "Origin": [
+  "Compute resistance from V and I columns",
+  "Needs Origin with a worksheet active: column A current in amperes, column B voltage in volts, column C free. Run in the Script Window. Column C is overwritten, and rows with zero current give missing values.",
+  "col(C) = col(B)/col(A);\nstats ix:=col(C);\ntype \"Mean R = $(stats.mean) ohm, SD = $(stats.sd) ohm\";"
+ ],
+ "Onshape": [
+  "Enclosure driven by board size",
+  "Needs an Onshape account and a network connection. Drive dimensions from variables so a board revision updates the enclosure. Create a version before major changes so you can return to it.",
+  "1. In a Part Studio, add length variables board_w = 60 mm, board_l = 40 mm and gap = 1 mm.\n2. Sketch a centred rectangle sized #board_w + 2*#gap by #board_l + 2*#gap.\n3. Extrude to the internal height plus the floor thickness.\n4. Shell outward by 2 mm with the top face selected, so the cavity keeps its size.\n5. Import the board STEP file and check clearance in an assembly.\n6. Create a named version."
+ ],
+ "Arduino": [
+  "Non-blocking analogue read",
+  "Suits a 5 V, 10-bit board such as the Uno; keep A0 between 0 and 5 V. Unsigned subtraction handles millis rollover. Accuracy depends on the actual supply voltage, since it is the default reference.",
+  "unsigned long last = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  if (millis() - last >= 500UL) {\n    last += 500UL;\n    float v = analogRead(A0) * 5.0 / 1024.0;\n    Serial.println(v, 3);\n  }\n}"
+ ],
+ "Environment": [
+  "Read-only toolchain inventory",
+  "Run in PowerShell. It reports which tools resolve on PATH and from where, without changing anything. Missing tools are omitted; restart the shell after any PATH change before rechecking.",
+  "Get-Command git, python, node, cmake, docker, ffmpeg -ErrorAction SilentlyContinue |\n  Select-Object Name, Version, Source |\n  Format-Table -AutoSize"
+ ],
+ "Workflow": [
+  "Calculation-to-bench loop",
+  "Needs a written requirement with units, limits and tolerances. Change one variable at a time and store raw data separately from processed results so each conclusion can be reproduced.",
+  "1. Write the requirement and pass/fail limits.\n2. Calculate by hand, then simulate worst-case tolerances.\n3. Review the schematic, ratings and pinout against datasheets.\n4. Build firmware without flashing and clear all warnings.\n5. Bring up the board with a current-limited supply, checking rails first.\n6. Log raw measurements with instrument settings and date.\n7. Compare against limits, record deviations and commit the files."
+ ]
+}

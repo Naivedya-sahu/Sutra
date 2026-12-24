@@ -1,0 +1,16 @@
+filters:
+  and:
+    - file.inFolder("60 Mind/Problems")
+views:
+  - type: table
+    name: Problems
+    order:
+      - file.name
+      - status
+      - nature
+      - impact
+      - power
+      - created
+    sort:
+      - property: created
+        direction: DESC
